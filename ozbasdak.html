@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="tk">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Özbaşdak many aňladýan söz toparlary</title>
+	<style>
+		:root {
+			--bg: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+			--card: #ffffff;
+			--accent: #0f3460;
+			--accent-light: #16213e;
+			--muted: #4a5568;
+			--text-light: #718096;
+			--glass: rgba(15, 52, 96, 0.04);
+			--shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+			--shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+			--shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.12);
+		}
+		html, body { height: 100%; margin: 0; }
+		* { box-sizing: border-box; }
+		body {
+			padding: clamp(16px, 4vw, 32px);
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+			background: var(--bg);
+			color: var(--accent);
+			min-height: 100vh;
+			scroll-behavior: smooth;
+		}
+		.container {
+			max-width: clamp(320px, 100vw - 24px, 1000px);
+			margin: 0 auto;
+			background: var(--card);
+			border-radius: 20px;
+			padding: clamp(16px, 5vw, 32px);
+			box-shadow: var(--shadow-lg);
+		}
+		h1 {
+			margin: 0 0 24px;
+			font-size: clamp(1.2rem, 4vw, 2rem);
+			color: var(--accent);
+			font-weight: 700;
+			letter-spacing: -0.5px;
+		}
+		.nav {
+			display: flex;
+			gap: 8px;
+			flex-wrap: wrap;
+			margin-bottom: 20px;
+		}
+		.nav a {
+			padding: clamp(10px, 2vw, 12px) clamp(12px, 2.5vw, 14px);
+			border-radius: 10px;
+			text-decoration: none;
+			font-weight: 600;
+			font-size: clamp(0.8rem, 1.5vw, 0.95rem);
+			background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+			color: #fff;
+			box-shadow: var(--shadow-md);
+			transition: all 0.24s ease;
+			flex: 1 1 auto;
+			min-width: 100px;
+			text-align: center;
+			min-height: 40px;
+			touch-action: manipulation;
+		}
+		.nav a:hover {
+			transform: translateY(-2px);
+			box-shadow: var(--shadow-lg);
+		}
+		.nav a[aria-current="page"] {
+			background: #f0f6ff;
+			color: var(--accent);
+			border: 2px solid rgba(15, 52, 96, 0.1);
+			box-shadow: var(--shadow-sm);
+		}
+		.nav a.active {
+			background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+			color: #fff;
+			border: none;
+			box-shadow: var(--shadow-md);
+		}
+		.group {
+			padding: clamp(14px, 3vw, 18px);
+			border-radius: 14px;
+			background: linear-gradient(135deg, #f8fbff 0%, #f0f7ff 100%);
+			margin-bottom: clamp(10px, 2vw, 12px);
+			border: 1px solid rgba(15, 52, 96, 0.08);
+			box-shadow: var(--shadow-sm);
+			transition: all 0.24s ease;
+			animation: slideInLeft 0.5s ease-out backwards;
+		}
+		.group:nth-child(n+2) { animation-delay: calc((var(--index, 0) + 1) * 0.1s); }
+		@keyframes slideInLeft {
+			from {
+				opacity: 0;
+				transform: translateX(-20px);
+			}
+			to {
+				opacity: 1;
+				transform: translateX(0);
+			}
+		}
+		.group:hover {
+			box-shadow: var(--shadow-md);
+			transform: translateY(-2px);
+			border-color: rgba(15, 52, 96, 0.15);
+			background: linear-gradient(135deg, #f0f8ff 0%, #e8f2ff 100%);
+		}
+		.group strong {
+			color: var(--accent);
+			font-weight: 700;
+			display: block;
+			margin-bottom: 8px;
+			font-size: clamp(1rem, 1.2vw, 1.1em);
+		}
+		.group p {
+			margin: 0;
+			color: var(--text-light);
+			font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+			line-height: 1.6;
+		}
+		.word {
+			display: inline-block;
+			cursor: pointer;
+			padding: clamp(5px, 1vw, 8px) clamp(8px, 1.5vw, 12px);
+			border-radius: 8px;
+			margin: 4px 6px 0 0;
+			background: rgba(15, 52, 96, 0.06);
+			border: 1px solid rgba(15, 52, 96, 0.1);
+			color: var(--accent);
+			font-weight: 600;
+			font-size: clamp(0.8rem, 1.2vw, 0.9rem);
+			transition: all 0.18s ease;
+			user-select: none;
+			position: relative;
+			overflow: hidden;
+			min-height: 32px;
+			touch-action: manipulation;
+		}
+		.word::before {
+			content: '';
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			width: 0;
+			height: 0;
+			background: rgba(15, 52, 96, 0.1);
+			border-radius: 50%;
+			transform: translate(-50%, -50%);
+			transition: width 0.6s, height 0.6s;
+		}
+		.word:active::before {
+			width: 300%;
+			height: 300%;
+		}
+		.word:hover {
+			background: rgba(15, 52, 96, 0.12);
+			transform: translateY(-2px);
+			box-shadow: 0 4px 12px rgba(15, 52, 96, 0.12);
+			border-color: rgba(15, 52, 96, 0.2);
+		}
+		.tag {
+			position: absolute;
+			display: inline-block;
+			padding: 8px 12px;
+			border-radius: 12px;
+			background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+			color: #fff;
+			font-size: 0.85rem;
+			font-weight: 600;
+			box-shadow: var(--shadow-lg);
+			pointer-events: none;
+			opacity: 0;
+			z-index: 1200;
+			transition: opacity 0.2s ease, transform 0.2s ease;
+			white-space: nowrap;
+		}
+		.tag.show {
+			opacity: 1;
+			transform: scale(1);
+		}
+		.note {
+			margin-top: 16px;
+			font-size: 0.9rem;
+			color: var(--text-light);
+			font-weight: 500;
+		}
+		@keyframes fadeIn {
+			from {
+				opacity: 0;
+				transform: translateY(8px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+		.container {
+			animation: pageLoad 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+		}
+		@keyframes pageLoad {
+			from {
+				opacity: 0;
+				transform: translateY(12px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+		.nav a {
+			animation: fadeIn 0.5s ease-out;
+		}
+		.nav a.loading {
+			pointer-events: none;
+			opacity: 0.7;
+		}
+		.nav a.loading::after {
+			content: '';
+			display: inline-block;
+			width: 12px;
+			height: 12px;
+			margin-left: 6px;
+			border: 2px solid rgba(255, 255, 255, 0.3);
+			border-top-color: #fff;
+			border-radius: 50%;
+			animation: spin 0.8s linear infinite;
+		}
+		@keyframes spin {
+			to { transform: rotate(360deg); }
+		}
+		@media (max-width: 768px) {
+			.container { 
+				padding: clamp(12px, 3vw, 18px); 
+			}
+			.group { 
+				padding: clamp(12px, 2.5vw, 14px); 
+			}
+			.nav { gap: 6px; }
+			.nav a {
+				min-height: 40px;
+				font-size: 0.8rem;
+			}
+		}
+		@media (max-width: 480px) {
+			.container {
+				padding: clamp(10px, 2.5vw, 14px);
+				border-radius: 12px;
+			}
+			h1 {
+				font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+				margin-bottom: 16px;
+			}
+			.nav {
+				gap: 4px;
+				margin-bottom: 16px;
+			}
+			.nav a {
+				min-width: 70px;
+				padding: 8px 10px;
+				font-size: 0.75rem;
+				min-height: 36px;
+			}
+			.group {
+				padding: clamp(10px, 2vw, 12px);
+				margin-bottom: 8px;
+			}
+			.word {
+				min-height: 28px;
+				padding: 4px 6px;
+				font-size: 0.75rem;
+				margin: 3px 4px 0 0;
+			}
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<nav class="nav" aria-label="Sahypalara göçürmeler">
+			<a href="main.html">🏠 Main</a>
+		</nav>
+
+		<h1>Özbaşdak many aňladýan söz toparlary</h1>
+
+		<div class="group">
+			<strong>📦 Atlar</strong>
+			<p>kim?, näme?, nire? diýen soraglara jogap bolýar. Mysallar:<br/>• <span class="word" data-tag="At">Kitap</span> okamogy gowy görýärin.<br/>• <span class="word" data-tag="At">Aşgabat</span> Türkmenistanyň paytahty.<br/>• <span class="word" data-tag="At">Jahan</span> sapaklaryna taýynlanýar.</p>
+		</div>
+
+		<div class="group">
+			<strong>✨ Sypatlar</strong>
+			<p> nähili?, niçik?, nätüýsli?, 
+neneňsi?, haýsy? ýaly soraglara jogap bolýar. Mysallar:<br/>• Bu <span class="word" data-tag="Sypat">owadan</span> mata.<br/>• <span class="word" data-tag="Sypat">Ak</span> bulutlar asmanda uçýar.<br/>• Ol <span class="word" data-tag="Sypat">gowy</span> talybydyr.</p>
+		</div>
+
+		<div class="group">
+			<strong>🔢 Sanlar</strong>
+			<p>näçe?, näçenji? ýaly soraglara jogap bolýar. Mysallar:<br/>• Men <span class="word" data-tag="San">bäşinji</span> synp.<br/>• Synpda <span class="word" data-tag="San">otuz</span> okuwçy oturýar.<br/>• <span class="word" data-tag="San">Bir</span> hepde ýedi günüň bar.</p>
+		</div>
+
+		<div class="group">
+			<strong>👤 Çalyşmalar</strong>
+			<p>Bellibir predmeti, hili, muk
+dary, ýagdaýy gös-göni atlandyrman, olary umumy görkezýän söz
+lere çalyşmalar diýilýär. Mysallar:<br/>• <span class="word" data-tag="Çalyşma">Men</span> okuwçy.<br/>• <span class="word" data-tag="Çalyşma">Sen</span> haýsy synpda okoýarsyň?<br/>• <span class="word" data-tag="Çalyşma">Olar</span> basketboll oýnaýarlar.</p>
+		</div>
+
+		<div class="group">
+			<strong>⚡ Işlikler</strong>
+			<p> Predmetleriň, zatlaryň, düşünjeleriň gymyldy-hereketini,ýerine ýetirýän işini, işiň ýagdaýyny aňladýan söz toparydyr. Mysallar:<br/>• Men <span class="word" data-tag="Işlik">seýil</span>  edip ýörün – diýipdir.<br/>• Meni hat <span class="word" data-tag="Işlik">ýazýaryn </span><br/>• <span class="word" data-tag="Işlik">Gitmek</span> üçin taýynlanýaryn.</p>
+		</div>
+
+		<p class="note">💡 Interaktiw: sözlere basyň — topary görkeziler</p>
+		<div id="info" class="tag"></div>
+	</div>
+
+	<script>
+		(function(){
+			const info = document.getElementById('info');
+			const words = Array.from(document.querySelectorAll('.word'));
+			// Lazy load word interactions
+			const lazyLoadWords = () => {
+				words.forEach(w=>{
+					w.setAttribute('tabindex','0');
+					w.addEventListener('click', ()=> showTag(w));
+					w.addEventListener('keydown', (ev)=>{ if(ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); showTag(w); }});
+				});
+			};
+
+			function showTag(el){
+				const tag = el.dataset.tag || 'Tanşylmady';
+				info.textContent = tag;
+				info.classList.remove('show');
+				requestAnimationFrame(()=>{
+					const rect = el.getBoundingClientRect();
+					const iw = info.offsetWidth, ih = info.offsetHeight;
+					let x = rect.left + window.scrollX;
+					let y = rect.bottom + window.scrollY + 12;
+					const margin = 12;
+					const maxX = window.scrollX + window.innerWidth - iw - margin;
+					if(x > maxX) x = Math.max(window.scrollX + margin, rect.right + window.scrollX - iw);
+					if(x < window.scrollX + margin) x = window.scrollX + margin;
+					if(y + ih > window.scrollY + window.innerHeight - margin){
+						y = rect.top + window.scrollY - ih - 12;
+					}
+					info.style.left = x + 'px';
+					info.style.top = y + 'px';
+					info.classList.add('show');
+				});
+				clearTimeout(info._t);
+				info._t = setTimeout(()=>{ info.classList.remove('show'); }, 2400);
+			}
+
+			// Lazy load word functionality on first interaction
+			let wordsInitialized = false;
+			document.addEventListener('click', () => {
+				if(!wordsInitialized) {
+					lazyLoadWords();
+					wordsInitialized = true;
+				}
+			}, { once: false });
+			// Also initialize on first focus
+			document.addEventListener('focusin', () => {
+				if(!wordsInitialized) {
+					lazyLoadWords();
+					wordsInitialized = true;
+				}
+			}, { once: false });
+
+			let hideT;
+			['scroll','resize'].forEach(evt=>{
+				window.addEventListener(evt, ()=>{
+					clearTimeout(hideT);
+					hideT = setTimeout(()=>{ info.classList.remove('show'); }, 100);
+				},{passive:true});
+			});
+		})();
+		// Lazy load groups with intersection observer
+		const groupObserverOptions = {
+			threshold: 0.05,
+			rootMargin: '30px'
+		};
+		const groupObserver = new IntersectionObserver((entries) => {
+			entries.forEach(entry => {
+				if(entry.isIntersecting) {
+					entry.target.style.animationPlayState = 'running';
+					groupObserver.unobserve(entry.target);
+				}
+			});
+		}, groupObserverOptions);
+		document.querySelectorAll('.group').forEach(el => {
+			el.style.animationPlayState = 'paused';
+			groupObserver.observe(el);
+		});
+		document.querySelectorAll('.nav a').forEach(btn => {
+			btn.addEventListener('click', (e) => {
+				if(btn.classList.contains('active')) return;
+				btn.classList.add('loading');
+				setTimeout(() => btn.classList.remove('loading'), 400);
+			});
+		});
+	</script>
+</body>
+</html>
